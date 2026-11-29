@@ -7834,7 +7834,7 @@
                 <div class="brand-ball">TT</div>
                 <div>
                     <div class="brand-title">Tenis<span>TAB</span></div>
-                    <span class="brand-sub">Kombinovaný rebríček 2H + 4H · v1.89</span>
+                    <span class="brand-sub">Kombinovaný rebríček 2H + 4H · v1.90</span>
                 </div>
             </div>
             <button type="button" id="btn-settings-open" class="settings-gear-btn" onclick="openSettingsModal()" title="Nastavenia, Správa hráčov &amp; Dáta" aria-label="Nastavenia, Správa hráčov a Dáta">
@@ -7877,7 +7877,7 @@
 
             <!-- UVÍTACIA KARTA PRI PRÁZDNEJ DATABÁZE -->
             <div id="empty-welcome-card" class="welcome-card" style="display:none;">
-                <div class="welcome-badge">Čistý štart · TenisTAB v1.89</div>
+                <div class="welcome-badge">Čistý štart · TenisTAB v1.90</div>
                 <div class="welcome-title">Databáza je zatiaľ prázdna</div>
                 <div class="welcome-desc">
                     Nahraj pripravený súbor <strong>databaza.json</strong> (okamžite sa prepočítajú všetky dvojhry aj štvorhry podľa zvolenej lehoty), alebo pridaj prvých hráčov nižšie.
@@ -22268,7 +22268,7 @@
             ctx.textAlign = "left";
             const loc = getLocationContext();
             const locSuffix = loc.hasCity ? `  ·  ${loc.name}` : "";
-            ctx.fillText(`TenisTAB · v1.89${locSuffix}`, innerX + 2, footY);
+            ctx.fillText(`TenisTAB · v1.90${locSuffix}`, innerX + 2, footY);
             ctx.textAlign = "right";
             ctx.fillText(`Report zo dňa ${formatDateSk(getTodayMidnight())}`, innerX + innerW - 2, footY);
         }
@@ -23299,7 +23299,7 @@
                 ctx.textBaseline = "middle";
                 ctx.font = `700 13px ${fontSans}`;
                 ctx.fillStyle = "rgba(226, 238, 248, 0.72)";
-                ctx.fillText(`TenisTAB · v1.89${locSuffix}`, inX, footY);
+                ctx.fillText(`TenisTAB · v1.90${locSuffix}`, inX, footY);
                 ctx.textAlign = "right";
                 ctx.fillText(`Vygenerované: ${formatDateSk(getTodayIso())}`, inX + inW, footY);
             } else {
@@ -23383,7 +23383,7 @@
                 ctx.textBaseline = "middle";
                 ctx.font = `800 15px ${fontSans}`;
                 ctx.fillStyle = "rgba(226, 238, 248, 0.78)";
-                ctx.fillText(`TenisTAB · v1.89${locSuffix}`, inX, footY);
+                ctx.fillText(`TenisTAB · v1.90${locSuffix}`, inX, footY);
                 ctx.textAlign = "right";
                 ctx.fillText(`Ročná kronika ${d.year} · Vygenerované ${formatDateSk(getTodayIso())}`, inX + inW, footY);
             }
@@ -26024,12 +26024,14 @@
             const rawTag = (ov && ov.tag) ? ov.tag : defaultTag;
             const finalTag = applySkNewsTemplate(rawTag, ctx.vars || {}).trim();
 
+            // Prísne oddelenie 1× vs. 2+ (v1.90): pri 1 hráčovi nikdy nepoužije ov.plural (a naopak)
             let chosenTpl = "";
             if (ov) {
-                if (isPlural && ov.plural) chosenTpl = ov.plural;
-                else if (!isPlural && ov.single) chosenTpl = ov.single;
-                else if (ov.single) chosenTpl = ov.single;
-                else if (ov.plural) chosenTpl = ov.plural;
+                if (isPlural) {
+                    if (ov.plural) chosenTpl = ov.plural;
+                } else {
+                    if (ov.single) chosenTpl = ov.single;
+                }
             }
 
             if (!chosenTpl) {
@@ -26363,7 +26365,7 @@
             const wmTxt = wm === 0 ? "All-time rebríčku" : `${wm}-mesačnom okne`;
 
             if (players.length === 0) {
-                add("INFO", "Vitajte v TenisTAB v1.89! Nahrajte databaza.json alebo pridajte prvých hráčov.");
+                add("INFO", "Vitajte v TenisTAB v1.90! Nahrajte databaza.json alebo pridajte prvých hráčov.");
                 return items;
             }
 
@@ -28746,7 +28748,7 @@
                         return false;
                     }
                     if (q) {
-                        const hay = `${def.title} ${def.tag} ${def.single} ${def.plural} ${(ov && ov.tag) || ""} ${(ov && ov.single) || ""}`.toLowerCase();
+                        const hay = `${def.title} ${def.tag} ${def.single} ${def.plural} ${(ov && ov.tag) || ""} ${(ov && ov.single) || ""} ${(ov && ov.plural) || ""}`.toLowerCase();
                         if (!hay.includes(q)) return false;
                     }
                     return true;
@@ -28762,7 +28764,7 @@
                     return false;
                 }
                 if (q) {
-                    const hay = `${def.title} ${def.tag} ${def.single} ${def.plural} ${(ov && ov.tag) || ""} ${(ov && ov.single) || ""}`.toLowerCase();
+                    const hay = `${def.title} ${def.tag} ${def.single} ${def.plural} ${(ov && ov.tag) || ""} ${(ov && ov.single) || ""} ${(ov && ov.plural) || ""}`.toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
