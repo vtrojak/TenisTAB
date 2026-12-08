@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "databaseRevision": 860,
+  "databaseRevision": 861,
   "config": {
     "windowMonths": 12,
     "K": 32,
@@ -1375,6 +1375,22 @@
       "gems": "7:5 4:6",
       "note": "Tretí set sa za stavu 4:1 pre Vlada s Tiborom nedohral. Definitívne tak platí remízový výsledok.",
       "surface": "tvrdy"
+    },
+    {
+      "id": "m_1796752335617_q64mg",
+      "date": "2026-12-06",
+      "type": "2H",
+      "team1": [
+        "adam"
+      ],
+      "team2": [
+        "belo"
+      ],
+      "sets1": 1,
+      "sets2": 1,
+      "gems": "6:2 2:6",
+      "note": "Tenisová banda víta nového hráča v dvojhre. Vitaj Adam!",
+      "surface": "tvrdy"
     }
   ],
   "customNews": [
@@ -1528,6 +1544,6 @@
       }
     }
   },
-  "updatedAt": 1795890599469,
-  "exportedAtIso": "2026-11-28T18:30:29.052Z"
+  "updatedAt": 1796752335618,
+  "exportedAtIso": "2026-12-08T17:53:35.778Z"
 }
